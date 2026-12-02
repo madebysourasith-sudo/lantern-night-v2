@@ -478,9 +478,9 @@ body.intro button[aria-label="Sound"]{background:rgba(14,9,7,.62)!important;colo
 /* R76 */ @media (max-width:860px),(max-aspect-ratio:1/1){ #hvC{right:auto!important;padding:6px 18px 6px 6px!important} #hvC .hv-word{display:inline!important;font-size:17px} #hvC .hv-br{gap:9px} #hvC .sep{display:none!important} }
 
 /* R77 footer slides up over the finale */
-#endbar.fin3{will-change:transform;backface-visibility:hidden;top:auto!important;bottom:0!important;display:block!important;padding-top:20vh!important;transform:translateY(105%)!important;opacity:1!important;transition:transform 1.8s cubic-bezier(.16,.75,.2,1)!important;
+#endbar.fin3{will-change:transform;backface-visibility:hidden;top:auto!important;bottom:0!important;display:block!important;padding-top:20vh!important;transform:translateY(34%)!important;opacity:0!important;transition:transform 1.25s cubic-bezier(.33,1,.68,1),opacity .9s cubic-bezier(.33,1,.68,1)!important;
   background:linear-gradient(rgba(6,8,22,0),rgba(6,8,22,.62) 26%,rgba(6,8,22,.9) 55%,rgba(6,8,22,.96))!important}
-#endbar.fin3.up{transform:none!important}
+#endbar.fin3.up{transform:none!important;opacity:1!important}
 #endbar.fin3 .fin-h{margin:0 auto 4vh;gap:.8vh}
 #endbar.fin3 .fin-h .big{font-size:clamp(46px,5.2vw,88px)}
 #endbar.fin3 .fin-h p{font-size:clamp(16px,1.3vw,22px)}
@@ -785,6 +785,83 @@ html.framed #endbar{padding-bottom:68px!important}
 @media (max-width:860px),(max-aspect-ratio:1/1){ #secP .hs-rod{width:18px!important} #secP .hs-rod.r{left:18px}
   #secP .hs-rod::before,#secP .hs-rod::after{left:-6px!important;right:-6px!important;height:22px!important;background-size:28px 22px!important}
   #secP .hs-rod::before{top:-15px!important} #secP .hs-rod::after{bottom:-15px!important} #secP .hs-paper::before{width:9px} #secP .hs-paper{left:18px!important;right:18px!important} #secP .hs-scroll{margin-top:2.4vh!important;margin-bottom:2.4vh!important} }
+</style><style id="r89css">
+/* R89 booking sheet */
+html #book{background:rgba(8,9,22,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);place-items:center}
+html #book .sheet{width:min(980px,94vw);height:min(660px,92vh);max-height:none;grid-template-columns:.84fr 1.16fr;border-radius:14px;overflow:hidden;
+  background:#f6f1e6;box-shadow:0 50px 120px -40px rgba(4,4,18,.7),0 0 0 1px rgba(255,255,255,.04);transform:translateY(14px) scale(.985);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+html #book.on .sheet{transform:none}
+html #book .l{display:flex;flex-direction:column;padding:38px 38px 36px;color:#f6efe4;background:#151a34 var(--bkimg,none) 78% 50%/auto 100% no-repeat}
+html #book .l::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,13,32,.38) 0%,rgba(11,13,32,0) 22%,rgba(11,13,32,0) 46%,rgba(11,13,32,.5) 66%,rgba(11,13,32,.86) 100%)}
+html #book .l>*{position:relative}
+html #book .l .k{display:grid;place-items:center;width:38px;height:38px;border-radius:7px;background:#c8241b;color:#fbeee4;font-family:var(--brush);font-size:23px;line-height:1;opacity:1}
+html #book .l h3{margin-top:auto;font-family:var(--head);font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.005em}
+html #book .l .d{margin-top:12px;font:400 14px/1.6 Inter,system-ui,sans-serif;letter-spacing:0;opacity:.86}
+html #book .l p{display:block;margin-top:18px;font:400 15px/1.55 Inter,system-ui,sans-serif;font-style:normal;max-width:30ch;opacity:.92}
+html #book .l .lft{display:block;margin-top:14px;padding:0;background:none;border-radius:0;font:400 13px/1 Inter,system-ui,sans-serif;opacity:.78}
+html #book .l .v{display:none}
+html #book .x{right:18px;top:16px;width:36px;height:36px;border-radius:50%;color:rgba(43,35,33,.62);font-size:24px;line-height:1;transition:background .2s,color .2s}
+html #book .x:hover{background:rgba(43,35,33,.06);color:var(--ink)}
+html #book .r{overflow:auto;background:#f6f1e6}
+html #book .r::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(120,90,50,.022) 0 1px,transparent 1px 9px)}
+html #book .r>*{position:relative}
+html #book .steps{gap:10px;padding:34px 72px 0 40px;font:400 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute)}
+html #book .steps li{padding-top:11px;border-top:1px solid rgba(43,35,33,.14)}
+html #book[data-step="1"] .steps .s1,html #book[data-step="2"] .steps .s1,html #book[data-step="2"] .steps .s2,html #book[data-step="3"] .steps li{border-top:1px solid var(--red);color:var(--ink)}
+html #book form,html #book .pay{padding:26px 40px 32px}
+html #book .grp{margin-bottom:24px}
+html #book label.t{margin:0 0 10px;font:500 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--ink2)}
+html #book .chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+html #book .chips button{position:relative;text-align:left;padding:13px 15px 12px;border-radius:10px;border:1px solid rgba(43,35,33,.16);background:rgba(255,253,248,.55);
+  font:400 22px/1.05 var(--head);color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+html #book .chips button small{display:block;margin-top:5px;font:400 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
+html #book .chips button:hover{border-color:rgba(43,35,33,.34)}
+html #book .chips button[aria-pressed="true"]{border-color:var(--red);background:rgba(200,36,27,.055);color:var(--ink);box-shadow:inset 0 0 0 1px var(--red)}
+html #book .chips button[aria-pressed="true"] small{color:var(--red)}
+html #book .chips[data-k="lan"] button{padding-right:44px;font-size:19px}
+html #book .chips[data-k="lan"] button::after{content:"";position:absolute;right:16px;top:50%;width:15px;height:19px;margin-top:-10px;border-radius:46%;
+  background:radial-gradient(60% 55% at 40% 38%,#ff9a6a,#c8241b 62%,#8e140c);box-shadow:0 -3px 0 -1px #6b4a1c,0 3px 0 -1px #6b4a1c}
+html #book .chips[data-k="lan"] button[data-v="12"]::after{background:radial-gradient(60% 55% at 40% 38%,#fff0b8,#d8a645 60%,#8c6420)}
+html #book .chips[data-k="pay"] button{font-size:19px}
+html #book .grp:has(> .step){display:flex;align-items:center;justify-content:space-between}
+html #book .grp:has(> .step) label.t{margin:0}
+html #book .step{gap:16px}
+html #book .step button{width:36px;height:36px;border:1px solid rgba(43,35,33,.24);font-size:18px;line-height:1;transition:border-color .2s,background .2s}
+html #book .step button:hover{border-color:rgba(43,35,33,.5);background:rgba(255,253,248,.7)}
+html #book .step .q{min-width:2ch;text-align:center;font:400 24px/1 var(--head)}
+html #book .row2{gap:22px}
+html #book input[type=text],html #book input[type=email]{padding:9px 0 8px;border:0;border-bottom:1px solid rgba(43,35,33,.3);border-radius:0;background:transparent;font:400 16px/1.3 Inter,system-ui,sans-serif;transition:border-color .2s}
+html #book input:focus{border-bottom-color:var(--red)}
+html #book .sum{margin:2px 0 20px;padding:14px 0 0;background:none;border-radius:0;border-top:1px solid rgba(43,35,33,.14);font:400 14px/1.6 Inter,system-ui,sans-serif;color:var(--ink2)}
+html #book .sum .tt{margin-top:6px;padding-top:0;border-top:0;font:400 22px/1.2 var(--head);color:var(--ink)}
+html #book .go{height:54px;padding:0 20px;margin-top:0;border-radius:99px;font:500 15.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#fbf1e6;
+  background:radial-gradient(130% 160% at 28% 18%,#dc4a32 0%,#c6261b 52%,#a81a12 100%);box-shadow:0 14px 26px -16px rgba(160,24,14,.8);transition:filter .2s,transform .2s}
+html #book .go:hover{background:radial-gradient(130% 160% at 28% 18%,#dc4a32 0%,#c6261b 52%,#a81a12 100%);filter:brightness(.94)}
+html #book .fine{margin-top:14px;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:var(--mute)}
+html #book .cards{font-size:13px}
+html #book .back{border-color:rgba(43,35,33,.22);padding:9px 18px}
+html #book .ok{padding:40px}
+html #book .ok h3{font-family:var(--head);font-size:34px}
+@media (max-width:720px){
+  html #book{place-items:end center}
+  html #book .sheet{width:100vw;height:auto;max-height:94vh;grid-template-columns:1fr;border-radius:18px 18px 0 0;overflow:auto}
+  html #book .l{min-height:154px;padding:22px 22px 18px;justify-content:flex-end;background-size:cover;background-position:78% 42%}
+  html #book .l::before{background:linear-gradient(180deg,rgba(11,13,32,.1),rgba(11,13,32,.72))}
+  html #book .l .k,html #book .l p,html #book .l .lft{display:none}
+  html #book .l h3{margin-top:0;font-size:30px}
+  html #book .l .d{margin-top:6px;font-size:13px}
+  html #book .x{color:#f6efe4;top:10px;right:10px}
+  html #book .x:hover{background:rgba(255,255,255,.12);color:#fff}
+  html #book .r{overflow:visible}
+  html #book .steps{padding:18px 22px 0}
+  html #book form,html #book .pay{padding:20px 22px 26px}
+  html #book .chips{gap:8px}
+  html #book .chips button{padding:11px 11px 10px;font-size:19px}
+  html #book .chips[data-k="lan"] button{font-size:17px;padding-right:36px}
+  html #book .chips[data-k="lan"] button::after{right:12px}
+  html #book .row2{grid-template-columns:1fr;gap:14px}
+}
 </style><style id="bootcss">
 #boot{position:fixed;inset:0;z-index:2147483000;color:#231b17;font-family:'Inter',system-ui,sans-serif;overflow:hidden;
   -webkit-mask-image:radial-gradient(circle at var(--hx,50%) var(--hy,50%),transparent var(--hr,-4px),#000 calc(var(--hr,-4px) + var(--hf,1px)));
@@ -4040,7 +4117,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .38, .72, 1.1); c
         float w = smoothstep(.28, .74, nz(p.xz * .043 + vec2(p.y * .07 - uTime * .0035, uTime * .0012))) * (.55 + .8 * nz(p.xz * .15 + vec2(p.y * .19, .41 - uTime * .004)));
         float lat = 1. - smoothstep(3., 22., abs(p.z - GZ));
         float tb = clamp((p.x - B0) / BL, 0., 1.), yd = YB0 - .5 - 17.6 * tb * (1. - tb), hug = exp(-max(p.y - yd, 0.) * 1.4) * smoothstep(-1.2, 0., p.y - yd) * smoothstep(.18, .66, nz(p.xz * .09 + vec2(-uTime * .006, p.y * .1))) * (1. - smoothstep(4., 9., abs(p.z - GZ)));
-        return (v * w * lat + hug * 2.6) * e * (.8 + .4 * smoothstep(30., 96., p.x)); }
+        return (v * w * lat + hug * 1.4) * e * (.8 + .4 * smoothstep(30., 96., p.x)); }
       vec3 lan(vec3 p){ float acc = 0., k0 = floor((p.x - X0) / 6.6 + .5);
         for (int j = -1; j <= 1; j++) { float k = k0 + float(j); if (k < 0. || k > NL - 1.) continue; float lx = X0 + k * 6.6, t = clamp((lx - B0) / BL, 0., 1.), ly = YB0 - 17.6 * t * (1. - t);
           for (int sd = -1; sd <= 1; sd += 2) { vec3 q = vec3(lx, ly, GZ + float(sd) * 1.36) - p; acc += 1. / (1. + dot(q, q) * .22); } }
@@ -4061,7 +4138,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .38, .72, 1.1); c
         if (uVeil > .5) { vec3 ib = 1. / rd, ta3 = (VX0 - ro) * ib, tb3 = (VX1 - ro) * ib, tn = min(ta3, tb3), tf = max(ta3, tb3); float v0 = max(max(max(tn.x, tn.y), tn.z), 0.), v1 = min(min(min(tf.x, tf.y), tf.z), tMax); /* R87 */
           if (v1 > v0) { float Tv0 = T, vk = mix(1., .22, smoothstep(22., 50., ro.x)), sv = v1 - v0, jv = fract(52.9829189 * fract(dot(gl_FragCoord.xy + 11.3, vec2(.06711056, .00583715)))), tq = v0;
             for (int i = 1; i <= NVEIL; i++) { float t = v0 + sv * (float(i) - 1. + jv) / float(NVEIL), dtv = max(t - tq, .05); tq = t; vec3 p = ro + rd * t; float d = veil(p) * smoothstep(1.5, 8., t) * vk;
-              if (d > .003) { float a = exp(-d * .15 * dtv); vec3 c = mix(vec3(.045, .054, .092), vec3(.2, .23, .34), .45 + .55 * smoothstep(-2., 12., p.y));
+              if (d > .003) { float a = exp(-d * .095 * dtv); /* R89 */ vec3 c = mix(vec3(.045, .054, .092), vec3(.2, .23, .34), .45 + .55 * smoothstep(-2., 12., p.y));
                 acc += T * (1. - a) * c; T *= a; if (T < .05) break; } }            acc += (Tv0 - T) * lan(ro + rd * (v0 + sv * .4)) * .22; } }
         float seg = max(t1 - t0, 0.), jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy + vec2(mod(floor(uTime * 60.), 4.) * 5.588, 0.), vec2(.06711056, .00583715)))), tp = t0;
         if (seg > 0.) for (int i = 1; i <= NSTEP; i++) { float s = (float(i) - 1. + jit) / float(NSTEP), t = t0 + seg * s * s, dt = max(t - tp, .05); tp = t; vec3 p = ro + rd * t; float bl; float d = dens(p, bl);
@@ -4182,7 +4259,7 @@ function lanternWave(n, o = {}) { const t = iTime.value, cp = iCam.position;
     waveQ.push({ t: t + (air ? kR() * .6 : (o.d0 || 0) + kR() * (o.d1 || 3)), x, z, y: air ? Y2 + 2.5 + kR() * 9 : Y2 + 1.2 + kR() * .35, vy: .95 + kR() * .7, sz: (o.sz || .4) * (.8 + kR() * .5), air }); } }
 window.__wave = lanternWave;
 window.__waveAt = (cx, cy, cz, n, rad) => { const t = iTime.value; for (let i = 0; i < n; i++) { const a = kR() * 6.283, r = 7 + kR() * rad; waveQ.push({ t: t + kR() * 4.5, x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r, y: cy - 16 + kR() * 18, vy: 1.1 + kR() * .8, sz: .55 * (.8 + kR() * .5), air: kR() < .35 }); } };
-window.__FIN = { t: null, on: false, armed: true, len: 9.6, foot: false }; /* R77 */
+window.__FIN = { t: null, on: false, armed: true, len: 4.6, foot: false }; /* R77 */
 window.__finRelease = () => { const F = window.__FIN; if (F.t !== null) return; F.t = iTime.value; const t = iTime.value, cp = iCam.position, push = (x, y, z, vy, sz, dl, air) => { if (Math.hypot(x - DT.cx, z - DT.gz) < 11.5 && y < Y2) y = Y2 + .5 + kR() * 1.5; waveQ.push({ t: t + dl, x, y, z, vy, sz, air }); };
   const fw = new THREE.Vector3(); iCam.getWorldDirection(fw); fw.y = 0; fw.normalize(); const A0 = Math.atan2(fw.z, fw.x), dir = Math.sign(fw.x) || -1;
   { const x = cp.x + fw.x * 3.4; push(x, DT.by(x) + 1.0, cp.z + fw.z * 3.4 + .3, .62, .5, .15, false); }
@@ -4627,7 +4704,7 @@ requestAnimationFrame(frame);
 const D0B = .235; window.__setDet = v => { intro.det = intro.detT = v; };
 const SC = { mode: intro.on ? 1 : 0, dw: 0, after: null, armed: true, armed2: true, prevS: 0, moved: true };
 if (intro.on) { document.documentElement.style.overflow = 'hidden'; document.body.classList.add('intro'); scrollTo(0, 0); }
-const sceneIn = dy => { if (!intro.on || intro.wipeT !== null || intro.wipeIn !== null) return; if (SC.mode === 1) { if (window.__EX) window.__EX.scroll(dy); intro.pT = cl(intro.pT + dy * .00034 * KP * (intro.p > .84 ? .42 : 1)); /* R81 */ } else if (SC.mode === 2 && window.__FIN.t === null) intro.detT = Math.max(D0B, Math.min(DMAX, intro.detT + dy * .00017)); else if (SC.mode === 2 && window.__FIN.foot && dy < -30) window.__finExit(); }; /* R77 footer over the scene */ window.__finFoot = () => { const F = window.__FIN, eb = document.getElementById('endbar'); if (F.foot || !eb) return; F.foot = true; eb.classList.remove('nog'); eb.classList.add('fin3', 'on'); void eb.offsetWidth; requestAnimationFrame(() => eb.classList.add('up')); document.body.classList.add('finFoot'); }; window.__finExit = () => { const F = window.__FIN, eb = document.getElementById('endbar'); if (!F.foot || !intro.on || intro.wipeT !== null) return; F.foot = false; eb.classList.remove('up', 'on'); document.body.classList.remove('finFoot'); setTimeout(() => { eb.classList.remove('fin3'); eb.classList.add('nog'); }, 1400);   scrollTo(0, (FIN_S - .35) * H); SC.dw = 0; SC.after = 2; window.__sceneOut(.5, .45); }; document.addEventListener('click', e => { const F = window.__FIN; if (!F.foot) return; const a = e.target.closest && e.target.closest('#endbar [data-hsgo], #endbar .again'); if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); window.__finExit(); setTimeout(() => a.click(), 1500); }, true); /* R77 */ for (const ev of ['wheel', 'touchmove', 'keydown']) addEventListener(ev, () => { window.__uScrollT = performance.now(); }, { passive: true });
+const sceneIn = dy => { if (!intro.on || intro.wipeT !== null || intro.wipeIn !== null) return; if (SC.mode === 1) { if (window.__EX) window.__EX.scroll(dy); intro.pT = cl(intro.pT + dy * .00034 * KP * (intro.p > .84 ? .42 : 1)); /* R81 */ } else if (SC.mode === 2 && window.__FIN.t === null) intro.detT = Math.max(D0B, Math.min(DMAX, intro.detT + dy * .00017)); else if (SC.mode === 2 && window.__FIN.foot && dy < -30) window.__finExit(); else if (SC.mode === 2 && !window.__FIN.foot && dy > 30 && iTime.value - window.__FIN.t > 1.2) window.__finFoot(); /* R89 scroll on = footer now */ }; /* R77 footer over the scene */ window.__finFoot = () => { const F = window.__FIN, eb = document.getElementById('endbar'); if (F.foot || !eb) return; F.foot = true; eb.classList.remove('nog'); eb.classList.add('fin3', 'on'); void eb.offsetWidth; requestAnimationFrame(() => eb.classList.add('up')); document.body.classList.add('finFoot'); }; window.__finExit = () => { const F = window.__FIN, eb = document.getElementById('endbar'); if (!F.foot || !intro.on || intro.wipeT !== null) return; F.foot = false; eb.classList.remove('up', 'on'); document.body.classList.remove('finFoot'); setTimeout(() => { eb.classList.remove('fin3'); eb.classList.add('nog'); }, 1400);   scrollTo(0, (FIN_S - .35) * H); SC.dw = 0; SC.after = 2; window.__sceneOut(.5, .45); }; document.addEventListener('click', e => { const F = window.__FIN; if (!F.foot) return; const a = e.target.closest && e.target.closest('#endbar [data-hsgo], #endbar .again'); if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); window.__finExit(); setTimeout(() => a.click(), 1500); }, true); /* R77 */ for (const ev of ['wheel', 'touchmove', 'keydown']) addEventListener(ev, () => { window.__uScrollT = performance.now(); }, { passive: true });
 addEventListener('wheel', e => sceneIn(e.deltaY), { passive: true });
 { let sty = null; addEventListener('touchstart', e => { sty = e.touches[0].clientY; }, { passive: true }); addEventListener('touchmove', e => { if (sty === null) return; const d = sty - e.touches[0].clientY; sty = e.touches[0].clientY; sceneIn(d * 3.0); } /* R81 gentler swipes */, { passive: true }); }
 addEventListener('keydown', e => { if (!intro.on) return; const d = ['Space', 'ArrowDown', 'PageDown', 'Enter'].includes(e.code) ? 1 : ['ArrowUp', 'PageUp'].includes(e.code) ? -1 : 0; if (d) { sceneIn(d * 350); e.preventDefault(); } });
@@ -4637,8 +4714,8 @@ function chTick() { const k = (1 - (intro.wipe || 0)) * (1 - (window.__EX ? wind
 function sceneTick(dt) { chTick(); if ((!intro.on || SC.mode !== 1 || intro.p > (window.__EX ? window.__EX.pOut + .01 : .84)) && bellTip.style.opacity !== '0') bellTip.style.opacity = '0';
   { if (!window.__gateCW) { window.__gateCW = []; iScene.traverse(o => { if (o.isMesh && o.geometry === CHIWEN) { const p = o.getWorldPosition(o.position.clone()); if (Math.abs(p.z + 18.5) < 2 && Math.abs(p.x) < 9) window.__gateCW.push(o); } }); } const gv = iCam.position.z > -33; for (const m of window.__gateCW) m.visible = gv; }
   if (intro.on && intro.wipeT === null && intro.wipeIn === null) {
-    const end = SC.mode === 1 ? intro.p > .985 && intro.pT > .999 : SC.mode === 2 ? intro.det > DMAX - .006 && intro.detT >= DMAX - .001 : false;
-    SC.dw = end ? SC.dw + dt : 0; const FN = window.__FIN; /* R77 */ if (SC.mode === 2 && FN.t === null && SC.dw > 1.8) window.__finRelease();     if (SC.mode === 2 && FN.t !== null && !FN.foot && iTime.value - FN.t > FN.len) window.__finFoot();     if (SC.mode === 1 && SC.dw > 1.3) { SC.dw = 0; SC.after = SC.mode; window.__sceneOut(.5, .52); }
+    const end = SC.mode === 1 ? intro.p > .985 && intro.pT > .999 : SC.mode === 2 ? intro.det > DMAX - .012 && intro.detT >= DMAX - .001 : false;
+    SC.dw = end ? SC.dw + dt : 0; const FN = window.__FIN; /* R77 */ if (SC.mode === 2 && FN.t === null && SC.dw > 1.0) window.__finRelease(); /* R89 */     if (SC.mode === 2 && FN.t !== null && !FN.foot && iTime.value - FN.t > FN.len) window.__finFoot();     if (SC.mode === 1 && SC.dw > 1.3) { SC.dw = 0; SC.after = SC.mode; window.__sceneOut(.5, .52); }
   }
   if (SC.mode === 2 && intro.on && intro.wipeIn === null && !SC.moved) { SC.moved = true; scrollTo(0, (window.__FIN.on ? 99 : AFTER_S) * H); cur = scrollY / H; }
   if (!intro.on && SC.after) { SC.mode = 0; SC.after = null; const F = window.__FIN; F.on = false; F.t = null; if (F.foot) { F.foot = false; document.body.classList.remove('finFoot'); const eb = document.getElementById('endbar'); eb.classList.remove('fin3', 'up'); eb.classList.add('nog'); } }
@@ -10440,7 +10517,7 @@ await window.__DP2;
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FSH = [
     'precision highp float;',
-    'uniform vec2 uRes; uniform float uDpr; uniform vec4 uPill; uniform float uRad; uniform float uWet; uniform vec2 uMouse;',
+    'uniform vec2 uRes; uniform float uDpr; uniform vec4 uPill; uniform float uRad; uniform float uWet; uniform vec2 uMouse; uniform float uTime;',
     'uniform vec3 uBloom; uniform float uBloomAmt; uniform float uPress; uniform vec3 uPig; uniform vec3 uPaper; uniform vec2 uTx; uniform float uSeed;',
     'uniform sampler2D uL;',
     'float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
@@ -10456,15 +10533,15 @@ await window.__DP2;
     '  float tx=fbm((ps+vec2(1.,0.))*.34)-fbm((ps-vec2(1.,0.))*.34), ty=fbm((ps+vec2(0.,1.))*.34)-fbm((ps-vec2(0.,1.))*.34);',
     '  paper*=1.+(-tx*.6-ty*.9)*.06;',
     '  float d=pill(p);',
-    '  float e=d+(fbm(ps*.06+3.1)*2.-1.)*.7+(n(ps*.6)-.5)*.5-uWet*1.4;',
-    '  float soft=.8+uWet*1.;',
+    '  float creep=uWet*(2.6+2.8*fbm(ps*.07+vec2(uTime*.05,3.1)));','  float e=d+(fbm(ps*.06+3.1)*2.-1.)*(.7+uWet*1.5)+(n(ps*.6)-.5)*(.5+uWet*.7)-creep;',
+    '  float soft=.8+uWet*1.7;',
     '  float inside=smoothstep(soft,-soft,e);',
     '  float dd=max(-e,0.);',
     '  float pool=exp(-dd/(3.+uWet*2.5))*.6*(1.-uWet*.3);',
     '  float flow=.42+.8*fbm(ps*vec2(.006,.016)+vec2(4.2,1.3))+.22*fbm(ps*.04);',
     '  float gran=.78+.5*n(ps*.55)*n(ps*1.6+7.)+.12*n(ps*3.1);',
     '  float dens=inside*(.52*flow+pool)*gran;',
-    '  dens*=1.+uWet*.28+uPress*.12;',
+    '  dens*=1.+uWet*.28+uPress*.12;','  { vec2 mv=p-uMouse; float md=length(mv);','    float lift=exp(-md*md/(2.*22.*22.))*uWet;','    float rim=exp(-pow((md-28.-7.*fbm(ps*.05+vec2(uTime*.07,0.)))/7.5,2.))*uWet;','    float tide=exp(-pow((e+1.4)/1.9,2.))*uWet;','    float drift=fbm(ps*vec2(.012,.03)+vec2(uTime*.07,-uTime*.025))-.5;','    dens*=1.-.45*lift; dens+=(.3*rim+.34*tide)*inside*gran; dens*=1.+drift*.4*uWet; }',
     '  if(uBloomAmt>0.001){',
     '    vec2 v=p-uBloom.xy; float dist=length(v); float ang=atan(v.y,v.x); float t=uBloom.z;',
     '    float R=(uPill.z*.62)*(1.-exp(-t*2.8));',
@@ -10498,7 +10575,7 @@ await window.__DP2;
     gl.useProgram(p);
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     var a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uDpr', 'uPill', 'uRad', 'uWet', 'uMouse', 'uBloom', 'uBloomAmt', 'uPress', 'uPig', 'uPaper', 'uTx', 'uSeed', 'uL'].forEach(function (k) { U[k] = gl.getUniformLocation(p, k); });
+    ['uRes', 'uDpr', 'uPill', 'uRad', 'uWet', 'uMouse', 'uBloom', 'uBloomAmt', 'uPress', 'uPig', 'uPaper', 'uTx', 'uSeed', 'uL', 'uTime'].forEach(function (k) { U[k] = gl.getUniformLocation(p, k); });
     gl.uniform1i(U.uL, 0); gl.uniform3fv(U.uPig, PIG); gl.uniform3fv(U.uPaper, PAPER);
     glc.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ok = false; all.forEach(function (o) { o.draw(); }); });
     return true;
@@ -10579,7 +10656,7 @@ await window.__DP2;
     gl.uniform2f(U.uRes, cw, ch); gl.uniform1f(U.uDpr, w / cw); gl.uniform4f(U.uPill, M + this.BW / 2, M + this.BH / 2, this.BW / 2, this.BH / 2); gl.uniform1f(U.uRad, this.BH / 2);
     gl.uniform1f(U.uWet, this.wet); gl.uniform2f(U.uMouse, this.mx, this.my); gl.uniform1f(U.uPress, this.press);
     gl.uniform3f(U.uBloom, this.bloom.x, this.bloom.y, this.bloom.t); gl.uniform1f(U.uBloomAmt, this.bloom.amt);
-    gl.uniform2f(U.uTx, this.lab.tx[0], this.lab.tx[1]); gl.uniform1f(U.uSeed, this.seed);
+    gl.uniform2f(U.uTx, this.lab.tx[0], this.lab.tx[1]); gl.uniform1f(U.uSeed, this.seed); gl.uniform1f(U.uTime, (performance.now() / 1000) % 600); /* R89 */
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.drawImage(glc, 0, glc.height - h, w, h, 0, 0, w, h);
   };
@@ -10608,7 +10685,7 @@ await window.__DP2;
     b.drop(x, y); dropSound();
     if (RM) return;
     e.stopPropagation(); e.preventDefault();
-    setTimeout(function () { passing = true; try { el.click(); } finally { passing = false; } }, 520);
+    setTimeout(function () { passing = true; try { el.click(); } finally { passing = false; } }, 380);
   }, true);
 
   function pairUp() {
@@ -10650,7 +10727,7 @@ await window.__DP2;
   var cl = function (x, a, b) { return Math.min(b, Math.max(a, x)); }, ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   function lay() {
     H = innerHeight; document.documentElement.style.setProperty('--ivh', (H / 100) + 'px');
-    top0 = sec.offsetTop; secH = sec.offsetHeight; bw = paper.clientWidth; bh = paper.clientHeight; iw = Math.round(bh * IMGR); pan.style.width = iw + 'px'; dirty = true;
+    top0 = sec.offsetTop; secH = sec.offsetHeight; if (paper.clientWidth < 2 || paper.clientHeight < 2) return; /* R89 hidden: keep the last good layout */ bw = paper.clientWidth; bh = paper.clientHeight; iw = Math.round(bh * IMGR); pan.style.width = iw + 'px'; dirty = true;
     M.forEach(function (m, i) { m.classList.toggle('dk', EV[i][0] > .5); });
   }
   function setK(k) {
@@ -10680,7 +10757,7 @@ await window.__DP2;
   M.forEach(function (m, i) { m.addEventListener('click', function (e) { e.stopPropagation(); goTo(i); }); });
   R.forEach(function (r, i) { r.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); goTo(i); }); });
   lay(); setK(0); draw(0);
-  var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(lay, 60); });
+  var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(lay, 60); }); if (window.ResizeObserver) new ResizeObserver(function () { if (paper.clientWidth > 1 && (paper.clientWidth !== bw || paper.clientHeight !== bh)) { lay(); draw(Math.max(P, 0)); } }).observe(paper); /* R89 */
   var im = $('.hs-img'); if (im && !im.complete) im.addEventListener('load', lay);
   requestAnimationFrame(function () { lay(); dispatchEvent(new Event('resize')); });
 })();
@@ -10728,6 +10805,14 @@ await window.__DP2;
     setTimeout(function () { var HS = window.__HS || [10.75, 13.45]; scrollTo({ top: (HS[0] + (k ? .3 : .02) * (HS[1] - HS[0])) * innerHeight, behavior: 'smooth' }); }, 900); }); });
   // the sound button steps aside while the handscroll is on screen (it sat on the caption / the rail)
   setInterval(function () { var b = document.getElementById('sndfab'), HS = window.__HS; if (!b || !HS) return; var s = scrollY / innerHeight; b.classList.toggle('ip', s > HS[0] - .5 && !window.__gardenOpen); }, 250);
+})();
+</script>
+<script>
+(function () { /* R89 the sheet's left panel shows the painted handscroll (moon garden) */
+  var bk = document.getElementById('book'); if (!bk) return; var l = bk.querySelector('.l');
+  function paint() { var im = document.querySelector('#i-plan .hs-img'); if (im && im.src && im.src.indexOf('data:image/gif') !== 0 && im.naturalWidth > 2) { l.style.setProperty('--bkimg', 'url("' + im.src + '")'); return true; } return false; }
+  if (paint()) return; var iv = setInterval(function () { if (paint()) clearInterval(iv); }, 1200);
+  new MutationObserver(function (m, o) { if (paint()) o.disconnect(); }).observe(bk, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
