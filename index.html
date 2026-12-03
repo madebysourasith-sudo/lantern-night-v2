@@ -4467,7 +4467,12 @@ const EX = window.__EX = (() => {
       at(pB - .018), at(pB)];
     const PC = new THREE.CatmullRomCurve3(K.map(k => k[0].clone()), false, 'centripetal');
     const DC = new THREE.CatmullRomCurve3(K.map(k => k[1].clone().sub(k[0]).normalize()), false, 'catmullrom', .5);
-    const n = K.length - 1, DIV = 600, LS = PC.getLengths(DIV), LT = LS[DIV], sAt = i => LS[Math.round(i / n * DIV)];
+    // pace by distance AND turning: a radian of turn costs as much scroll as RT metres of walk, so the view never whips round
+    const n = K.length - 1, DIV = 900, RT = 3.5, LS = [0], _a = V(0, 0, 0), _b = V(0, 0, 0), _da = V(0, 0, 0), _db = V(0, 0, 0);
+    PC.getPoint(0, _a); DC.getPoint(0, _da).normalize();
+    for (let i = 1; i <= DIV; i++) { PC.getPoint(i / DIV, _b); DC.getPoint(i / DIV, _db).normalize(); LS.push(LS[i - 1] + _a.distanceTo(_b) + RT * Math.acos(Math.min(1, _da.dot(_db)))); _a.copy(_b); _da.copy(_db); }
+    const LT = LS[DIV], sAt = i => LS[Math.round(i / n * DIV)];
+    const tOf = sv => { let lo = 0, hi = DIV; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (LS[m] < sv) lo = m; else hi = m; } const d = LS[hi] - LS[lo]; return (lo + (d > 0 ? (sv - LS[lo]) / d : 0)) / DIV; };
     const IB = 3, IT = 5, sB = sAt(IB), sT = sAt(IT), L1 = sB, L2 = sT - sB, L3 = LT - sT;
     // walking speed matches the path's (s1At is arc-length uniform): ease out into the bell, ease between, ease out of the tree
     const VP = S1P.getLength(), HOLD = 3.2, eff = [2 * L1, HOLD, 1.5 * L2, HOLD, 2 * L3], tot = eff.reduce((a, b) => a + b, 0);
@@ -4483,7 +4488,7 @@ const EX = window.__EX = (() => {
     return (dt, v1, v2) => { const p = intro.p; if (p <= pA || p >= pB) { pu = p <= pA ? 0 : 1; have = false; return; }
       const u = (p - pA) / (pB - pA); let sv = 0, br = 0;
       for (const [u0, u1, s0, s1, f] of SEG) if (u >= u0 && u <= u1) { const x = (u - u0) / (u1 - u0); if (f) sv = s0 + (s1 - s0) * f(x); else { sv = s0; br = Math.sin(Math.PI * x); } break; }
-      const a = Math.min(1, sv / LT); PC.getPointAt(a, _q); DC.getPoint(PC.getUtoTmapping(a), _d); _d.normalize(); _q.addScaledVector(_d.clone().setY(0).normalize(), .28 * br);
+      const tt = tOf(Math.min(LT, sv)); PC.getPoint(tt, _q); DC.getPoint(tt, _d); _d.normalize(); _q.addScaledVector(_d.clone().setY(0).normalize(), .28 * br);
       // a light step while moving
       const sp = have ? _q.distanceTo(prev) / Math.max(dt, 1e-3) : 0; prev.copy(_q); have = true; const mv = Math.min(1, sp / 1.4);
       step += dt * 2 * Math.PI * 1.7 * mv; const ph = Math.floor(step / Math.PI); if (ph !== lastPh) { lastPh = ph; if (mv > .25) stepSnd(.45 + .3 * Math.random()); }
